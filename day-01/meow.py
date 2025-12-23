@@ -10,7 +10,8 @@ def get_input():
 
 def puzzle(input):
     dial = 50
-    code = 0
+    code_part_1 = 0
+    code_part_2 = 0
 
     for line in input.splitlines():
         dir = line[0]
@@ -18,16 +19,25 @@ def puzzle(input):
 
         match dir:
             case "L":
-                dial = (dial - delta) % 100
+                for step in range(delta):
+                    dial = (dial - 1) % 100
+                    if dial == 0:
+                        code_part_2 += 1
+
+                if dial == 0:
+                    code_part_1 += 1
             case "R":
-                dial = (dial + delta) % 100
+                for step in range(delta):
+                    dial = (dial + 1) % 100
+                    if dial == 0:
+                        code_part_2 += 1
+
+                if dial == 0:
+                    code_part_1 += 1
             case _:
                 print(f"Invalid direction: {dir}")
 
-        if dial == 0:
-            code += 1
-
-    return code, None
+    return code_part_1, code_part_2
 
 
 def main():
