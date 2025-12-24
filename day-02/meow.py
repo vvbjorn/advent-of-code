@@ -9,7 +9,8 @@ def get_input():
 
 
 def puzzle(input_str):
-    invalid_ids = 0
+    invalid_ids_part_1 = 0
+    invalid_ids_part_2 = 0
 
     for ids in input_str.strip().split(","):
         first_and_last = ids.split("-")
@@ -23,9 +24,12 @@ def puzzle(input_str):
             if n % 2 == 0:
                 half = n // 2
                 if id_str[half:] == id_str[:half]:
-                    invalid_ids += id
+                    invalid_ids_part_1 += id
 
-    return invalid_ids, None
+            if id_str in (id_str + id_str)[1:-1]:
+                invalid_ids_part_2 += id
+
+    return invalid_ids_part_1, invalid_ids_part_2
 
 
 def main():
