@@ -2,13 +2,13 @@ import sys
 
 
 def get_input():
-    with open(sys.argv[1], "r") as f:
-        content = f.read()
+    with open(sys.argv[1], "r") as file:
+        content = file.read()
 
     return content
 
 
-def puzzle(input):
+def puzzle(input_str):
     return None, None
 
 
@@ -19,7 +19,7 @@ def main():
         exit(1)
 
     input = get_input()
-    (answer_part_1, answer_part_2) = puzzle(input)
+    (answer_part_1, answer_part_2) = puzzle(input_str)
 
     print(f"Part 1: {answer_part_1}")
     print(f"Part 2: {answer_part_2}")
