@@ -3,7 +3,7 @@ import sys
 
 def get_input():
     with open(sys.argv[1], "r") as file:
-        content = file.read()
+        content = file.read().strip()
 
     return content
 
@@ -12,7 +12,7 @@ def puzzle(input_str):
     invalid_ids_part_1 = 0
     invalid_ids_part_2 = 0
 
-    for ids in input_str.strip().split(","):
+    for ids in input_str.split(","):
         first_and_last = ids.split("-")
         first_id = int(first_and_last[0])
         last_id = int(first_and_last[1])
@@ -38,8 +38,8 @@ def main():
         print(f"Usage: {sys.argv[0]} <input file>")
         exit(1)
 
-    input = get_input()
-    (answer_part_1, answer_part_2) = puzzle(input)
+    input_str = get_input()
+    (answer_part_1, answer_part_2) = puzzle(input_str)
 
     print(f"Part 1: {answer_part_1}")
     print(f"Part 2: {answer_part_2}")

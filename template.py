@@ -3,7 +3,7 @@ import sys
 
 def get_input():
     with open(sys.argv[1], "r") as file:
-        content = file.read()
+        content = file.read().strip()
 
     return content
 
@@ -18,7 +18,7 @@ def main():
         print(f"Usage: {sys.argv[0]} <input file>")
         exit(1)
 
-    input = get_input()
+    input_str = get_input()
     (answer_part_1, answer_part_2) = puzzle(input_str)
 
     print(f"Part 1: {answer_part_1}")

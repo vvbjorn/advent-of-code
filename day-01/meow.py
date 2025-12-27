@@ -3,7 +3,7 @@ import sys
 
 def get_input():
     with open(sys.argv[1], "r") as file:
-        content = file.read()
+        content = file.read().strip()
 
     return content
 
@@ -13,7 +13,7 @@ def puzzle(input_str):
     code_part_1 = 0
     code_part_2 = 0
 
-    for line in input_str.strip().splitlines():
+    for line in input_str.splitlines():
         dir = line[0]
         delta = int(line[1:])
 
