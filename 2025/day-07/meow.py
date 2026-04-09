@@ -10,19 +10,23 @@ def get_input():
 
 def puzzle(input_str):
     beam_split_sum = 0
+    timeline_sum = 0
     y = 0
     line_len = len(input_str.split()[0])
+    num_lines = input_str.count("\n") + 1
     previous_line = ""
 
     for line in input_str.splitlines():
         line = list(line)
 
         if y == 0:
+            print("".join(line))
             previous_line = line
             y += 1
             continue
         elif y == 1:
             line[line_len // 2] = "|"
+            print("".join(line))
             previous_line = line
             y += 1
             continue
@@ -34,16 +38,19 @@ def puzzle(input_str):
                 elif line[x] == "^":
                     if line[x - 1] == ".":
                         line[x - 1] = "|"
+                        timeline_sum += 1
                     if line[x + 1] == ".":
                         line[x + 1] = "|"
+                        timeline_sum += 1
                     beam_split_sum += 1
                 elif line[x] != "|":
                     print(f"Error: invalid character: {line[x]}")
 
         previous_line = line
         y += 1
+        print("".join(line))
 
-    return beam_split_sum, None
+    return beam_split_sum, timeline_sum
 
 
 def main():

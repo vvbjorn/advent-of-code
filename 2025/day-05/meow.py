@@ -9,17 +9,31 @@ def get_input():
 
 
 def puzzle(input_str):
-    fresh_id_ranges = set()
+    input_fresh_id_ranges = []
+    fresh_id_ranges = []
     fresh_ingredient_ids = 0
+    fresh_ingredient_ids_num = 0
     parsing_id_ranges = True
 
     for line in input_str.splitlines():
         if line == "":
             parsing_id_ranges = False
+
+            for id_range_str_1 in input_fresh_id_ranges:
+                for id_range_str_2 in input_fresh_id_ranges:
+                    id_range_1 = id_range_str_1.split("-")
+                    first_id_1 = int(id_range_1[0])
+                    last_id_1 = int(id_range_1[1])
+                    id_range_2 = id_range_str_2.split("-")
+                    first_id_2 = int(id_range_2[0])
+                    last_id_2 = int(id_range_2[1])
+
+                    print(id_range_1, id_range_2)
+
             continue
 
         if parsing_id_ranges:
-            fresh_id_ranges.add(line)
+            input_fresh_id_ranges.append(line)
         else:
             num = int(line)
 
@@ -36,7 +50,7 @@ def puzzle(input_str):
             if valid:
                 fresh_ingredient_ids += 1
 
-    return fresh_ingredient_ids, None
+    return fresh_ingredient_ids, fresh_ingredient_ids_num
 
 
 def main():
